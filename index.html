@@ -186,14 +186,11 @@
     grid-template-columns: 1fr 1fr; 
     gap:0;
     background:#fff;
-    /* Height is removed from here to let it adapt to content */
   }
   
-  /* Media container */
   .slide-media {
     position: relative;
     width: 100%;
-    /* Let the media dictate height */
     background: #000;
     display: flex;
     align-items: center;
@@ -205,13 +202,11 @@
   .slide-media img {
     width: 100%;
     height: 100%;
-    /* Changed from cover to contain so video is NOT cut */
     object-fit: contain; 
     display: block;
-    max-height: 500px; /* Prevents videos from being too tall */
+    max-height: 500px;
   }
 
-  /* Text container */
   .slide-text {
     padding: 52px 56px;
     display: flex;
@@ -320,7 +315,6 @@
     .pay-grid{grid-template-columns:1fr}
     nav.main{display:none}
     
-    /* Stack the slider on mobile */
     .slide{grid-template-columns:1fr;}
     .slide-media { height: 300px; }
     .slide-text { padding: 32px 28px; }
@@ -419,7 +413,7 @@
         <!-- SLIDE 1: Bull Roasting (VIDEO) -->
         <div class="slide">
           <div class="slide-media">
-            <video src="slide1.mp4" muted playsinline controls></video>
+            <video src="https://0vmwdcu7kxmkw0ta.public.blob.vercel-storage.com/slide1.mp4" muted playsinline controls></video>
           </div>
           <div class="slide-text">
             <h3>Bull Roasting &amp; Eating Together</h3>
@@ -431,7 +425,7 @@
         <!-- SLIDE 2: Entertainment (VIDEO) -->
         <div class="slide">
           <div class="slide-media">
-            <video src="slide2.mp4" muted playsinline controls></video>
+            <video src="https://0vmwdcu7kxmkw0ta.public.blob.vercel-storage.com/slide2.mp4" muted playsinline controls></video>
           </div>
           <div class="slide-text">
             <h3>Entertainment</h3>
