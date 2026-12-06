@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COSA — Crested Old Students Association | Bull Roast & Reunion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#14713d;
+    --green-dark:#0e532c;
+    --green-soft:#eaf5ee;
+    --blue:#0c3b5e;
+    --blue-dark:#082a44;
+    --red:#b02a1f;
+    --red-soft:#fbeeec;
+    --ink:#12202e;
+    --muted:#5b6b7c;
+    --line:#e3e9ef;
+    --bg:#f7f9fb;
+    --radius:14px;
+    --shadow-sm:0 1px 2px rgba(16,34,50,.06),0 1px 3px rgba(16,34,50,.08);
+    --shadow-md:0 10px 30px -12px rgba(12,59,94,.25);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  img,svg,video{display:block}
+
+  /* ============ TOP BAR ============ */
+  .topbar{
+    background:var(--blue-dark);
+    color:#cfe0ee;
+    font-size:12.5px;
+    letter-spacing:.02em;
+  }
+  .topbar .wrap{
+    max-width:1200px;margin:0 auto;padding:8px 28px;
+    display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  }
+  .topbar a{color:#fff;font-weight:600}
+  .topbar .dot-sep{opacity:.4;margin:0 8px}
+
+  /* ============ HEADER ============ */
+  header.site{
+    background:#fff;
+    border-bottom:1px solid var(--line);
+    position:sticky;top:0;z-index:50;
+  }
+  .header-wrap{
+    max-width:1200px;margin:0 auto;padding:16px 28px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+  }
+  .brand{display:flex;align-items:center;gap:14px}
+  
+  .brand .crest{width:52px;height:52px;flex:0 0 auto;object-fit:contain;}
+  
+  .brand-text{display:flex;flex-direction:column;line-height:1.1}
+  .wordmark{
+    font-family:'Playfair Display',serif;
+    font-weight:700;
+    font-size:19px;
+    letter-spacing:.06em;
+    color:var(--green);
+    text-transform:uppercase;
+    white-space:nowrap;
+  }
+  .wordmark-sub{
+    font-size:10.5px;font-weight:600;letter-spacing:.22em;
+    color:var(--muted);text-transform:uppercase;margin-top:4px;
+  }
+
+  nav.main{display:flex;align-items:center;gap:30px}
+  nav.main a{
+    font-size:14px;font-weight:600;color:var(--blue);
+    padding:6px 0;border-bottom:2px solid transparent;transition:.18s;
+  }
+  nav.main a:hover{color:var(--green);border-bottom-color:var(--green)}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    font-weight:700;font-size:14px;border-radius:9px;
+    padding:11px 20px;cursor:pointer;border:1px solid transparent;
+    transition:.18s;white-space:nowrap;
+  }
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{background:#932015}
+  .btn-green{background:var(--green);color:#fff}
+  .btn-green:hover{background:var(--green-dark)}
+  .btn-outline{background:#fff;color:var(--blue);border-color:var(--line)}
+  .btn-outline:hover{border-color:var(--blue)}
+
+  /* ============ HERO ============ */
+  .hero{
+    background:
+      radial-gradient(1000px 400px at 85% -10%, rgba(20,113,61,.18), transparent 60%),
+      linear-gradient(160deg,var(--blue) 0%, var(--blue-dark) 100%);
+    color:#fff;position:relative;overflow:hidden;
+  }
+  .hero .wrap{
+    max-width:1200px;margin:0 auto;padding:64px 28px 72px;
+    display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    color:#bfe0cd;background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.14);border-radius:999px;
+    padding:7px 15px;margin-bottom:22px;
+  }
+  .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(20,113,61,.3)}
+  .hero h1{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(34px,4.4vw,54px);line-height:1.08;font-weight:700;
+    letter-spacing:-.01em;margin-bottom:20px;
+  }
+  .hero h1 em{color:#8fd6a9;font-style:normal}
+  .hero p.lead{
+    font-size:17px;color:#c9dcea;max-width:560px;margin-bottom:30px;line-height:1.6;
+  }
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .hero-meta{
+    margin-top:38px;display:flex;gap:34px;flex-wrap:wrap;
+    padding-top:26px;border-top:1px solid rgba(255,255,255,.13);
+  }
+  .hero-meta .item small{
+    display:block;font-size:11px;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:#8fb2cb;margin-bottom:5px;
+  }
+  .hero-meta .item strong{font-size:19px;font-weight:700;color:#fff}
+
+  .hero-card{
+    background:#fff;color:var(--ink);border-radius:18px;
+    padding:30px;box-shadow:var(--shadow-md);position:relative;
+  }
+  .hero-card .tag{
+    position:absolute;top:-13px;left:30px;background:var(--red);color:#fff;
+    font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    padding:7px 14px;border-radius:999px;
+  }
+  .hero-card .price-row{display:flex;align-items:baseline;gap:8px;margin:6px 0 4px}
+  .hero-card .price{font-family:'Playfair Display',serif;font-size:46px;font-weight:700;color:var(--blue);line-height:1}
+  .hero-card .price small{font-family:'Inter';font-size:16px;font-weight:700;color:var(--muted)}
+  .hero-card .price-label{font-size:13px;color:var(--muted);margin-bottom:20px}
+  .hero-card ul{list-style:none;display:grid;gap:11px;margin-bottom:24px}
+  .hero-card li{display:flex;gap:11px;font-size:14px;color:#2c3d4f;align-items:flex-start}
+  .hero-card li svg{flex:0 0 auto;margin-top:2px}
+  .hero-card .btn{width:100%;justify-content:center;padding:14px}
+
+  .trust{ background:#fff;border-bottom:1px solid var(--line); }
+  .trust .wrap{
+    max-width:1200px;margin:0 auto;padding:18px 28px;
+    display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  }
+  .trust .item{display:flex;align-items:center;gap:11px;font-size:13.5px;font-weight:600;color:var(--blue)}
+  .trust .item svg{color:var(--green);flex:0 0 auto}
+
+  section{padding:72px 28px}
+  .container{max-width:1200px;margin:0 auto}
+  .sec-head{max-width:640px;margin-bottom:44px}
+  .sec-head .kicker{
+    font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--green);margin-bottom:12px;
+  }
+  .sec-head h2{
+    font-family:'Playfair Display',serif;font-size:clamp(26px,3vw,36px);
+    font-weight:700;color:var(--blue);line-height:1.15;letter-spacing:-.01em;
+  }
+  .sec-head p{color:var(--muted);font-size:16px;margin-top:12px}
+
+  /* ============ SLIDER WITH FULL VIDEO ============ */
+  .slider{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);background:#fff;border:1px solid var(--line)}
+  .track{display:flex;transition:transform .45s cubic-bezier(.4,0,.2,1)}
+  
+  .slide{
+    min-width:100%;
+    display:grid;
+    grid-template-columns: 1fr 1fr; 
+    gap:0;
+    background:#fff;
+    /* Height is removed from here to let it adapt to content */
+  }
+  
+  /* Media container */
+  .slide-media {
+    position: relative;
+    width: 100%;
+    /* Let the media dictate height */
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  
+  .slide-media video,
+  .slide-media img {
+    width: 100%;
+    height: 100%;
+    /* Changed from cover to contain so video is NOT cut */
+    object-fit: contain; 
+    display: block;
+    max-height: 500px; /* Prevents videos from being too tall */
+  }
+
+  /* Text container */
+  .slide-text {
+    padding: 52px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .slide-text h3{font-size:28px;font-weight:800;color:var(--blue);margin-bottom:12px;letter-spacing:-.01em}
+  .slide-text p{font-size:16px;color:var(--muted);max-width:400px;line-height:1.6;}
+  .slide-text .chip{
+    display:inline-block;margin-top:24px;font-size:12px;font-weight:700;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--green);
+    background:var(--green-soft);padding:6px 13px;border-radius:999px;
+  }
+
+  .slider-ctrl{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 22px;border-top:1px solid var(--line);background:#fcfdfe;
+  }
+  .dots{display:flex;gap:8px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#c9d5e0;border:none;cursor:pointer;transition:.2s;padding:0}
+  .dot.active{background:var(--green);width:26px;border-radius:999px}
+  .arrows{display:flex;gap:8px}
+  .arrow{
+    width:38px;height:38px;border-radius:9px;border:1px solid var(--line);
+    background:#fff;color:var(--blue);cursor:pointer;display:grid;place-items:center;transition:.18s;
+  }
+  .arrow:hover{border-color:var(--blue);color:var(--blue)}
+
+  /* ============ TICKET + CONTRIBUTE ============ */
+  .pay-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:stretch}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+  .ticket-card{padding:34px;display:flex;flex-direction:column}
+  .ticket-card .label{
+    font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--red);
+    margin-bottom:10px;
+  }
+  .ticket-card h3{font-family:'Playfair Display',serif;font-size:26px;color:var(--blue);margin-bottom:6px}
+  .ticket-card .sub{font-size:14px;color:var(--muted);margin-bottom:26px}
+  .ticket-card .big-price{display:flex;align-items:baseline;gap:8px;margin-bottom:26px}
+  .ticket-card .big-price .amt{font-family:'Playfair Display',serif;font-size:56px;font-weight:700;color:var(--green);line-height:1}
+  .ticket-card .big-price .cur{font-size:20px;font-weight:700;color:var(--muted)}
+  .ticket-card ul{list-style:none;display:grid;gap:13px;margin-bottom:30px;flex:1}
+  .ticket-card li{display:flex;gap:11px;font-size:14.5px;color:#2c3d4f;align-items:flex-start}
+  .ticket-card li svg{flex:0 0 auto;margin-top:2px;color:var(--green)}
+  .ticket-card .btn{width:100%;justify-content:center;padding:14px}
+
+  .pay-card{padding:34px;display:flex;flex-direction:column}
+  .pay-card h3{font-family:'Playfair Display',serif;font-size:24px;color:var(--blue);margin-bottom:6px}
+  .pay-card .sub{font-size:14px;color:var(--muted);margin-bottom:24px}
+  .pay-card .btn{width:100%;justify-content:center;padding:15px;font-size:15px}
+  .numbers{margin-top:22px;display:grid;gap:10px}
+  .numbers .row{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    border:1px solid var(--line);border-radius:11px;padding:13px 16px;transition:.18s;background:#fcfdfe;
+  }
+  .numbers .row:hover{border-color:var(--green);background:var(--green-soft)}
+  .numbers .row .num-info{display:flex;align-items:center;gap:13px}
+  .numbers .row .icon{
+    width:38px;height:38px;border-radius:9px;background:var(--green-soft);color:var(--green);
+    display:grid;place-items:center;flex:0 0 auto;
+  }
+  .numbers .row small{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .numbers .row strong{font-size:16px;color:var(--blue);letter-spacing:.02em}
+  .numbers .row .name{font-size:13px;color:var(--muted);margin-top:2px;font-weight:500}
+  .numbers .row .go{color:var(--red);font-weight:700;font-size:13px;white-space:nowrap}
+  
+  .rsvp-box {
+    margin-top: 24px;
+    background: #f4f8fb;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+    border-left: 4px solid var(--blue);
+  }
+  .rsvp-box h4 { font-size: 15px; color: var(--blue); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .rsvp-box p { font-size: 13.5px; color: var(--muted); margin-bottom: 12px; }
+  .rsvp-box .rsvp-contact {
+    display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; color: var(--blue); text-decoration: none;
+  }
+  .rsvp-box .rsvp-contact svg { color: var(--red); }
+
+  footer.site{background:var(--blue-dark);color:#b9cddd;padding:52px 28px 30px;margin-top:20px}
+  footer.site .wrap{max-width:1200px;margin:0 auto}
+  .foot-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .foot-brand{display:flex;align-items:center;gap:14px;max-width:340px}
+  .foot-brand .crest{width:46px;height:46px;object-fit:contain;}
+  .foot-brand .wordmark{color:#fff;font-size:15px}
+  .foot-brand .wordmark-sub{color:#7fa2bd}
+  .foot-brand p{font-size:13px;margin-top:10px;color:#8fb0c8;line-height:1.6}
+  .foot-cols{display:flex;gap:64px;flex-wrap:wrap}
+  .foot-col h5{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#fff;margin-bottom:14px}
+  .foot-col a{display:block;font-size:13.5px;color:#9fbdd4;margin-bottom:9px;transition:.15s}
+  .foot-col a:hover{color:#fff}
+  .foot-bottom{padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:#7fa2bd}
+  .foot-bottom .strip{display:flex;gap:6px}
+  .foot-bottom .strip span{width:22px;height:4px;border-radius:2px}
+  .foot-bottom .strip span:nth-child(1){background:var(--green)}
+  .foot-bottom .strip span:nth-child(2){background:#fff}
+  .foot-bottom .strip span:nth-child(3){background:var(--red)}
+
+  /* ============ RESPONSIVE ============ */
+  @media(max-width:960px){
+    .hero .wrap{grid-template-columns:1fr;gap:38px;padding:48px 24px 56px}
+    .pay-grid{grid-template-columns:1fr}
+    nav.main{display:none}
+    
+    /* Stack the slider on mobile */
+    .slide{grid-template-columns:1fr;}
+    .slide-media { height: 300px; }
+    .slide-text { padding: 32px 28px; }
+  }
+  @media(max-width:560px){
+    .header-wrap{padding:14px 18px}
+    .wordmark{font-size:15px;letter-spacing:.04em}
+    .brand .crest{width:42px;height:42px}
+    .topbar .wrap{padding:8px 18px;justify-content:center;text-align:center}
+    section{padding:52px 18px}
+    .ticket-card,.pay-card{padding:26px}
+    .foot-cols{gap:36px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>COSA Crested Old Students Association &mdash; Annual Reunion</span>
+    <span>Contribute: <a href="tel:0774425695">0774&nbsp;425&nbsp;695</a><span class="dot-sep">•</span><a href="tel:0701635579">0701&nbsp;635&nbsp;579</a></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="header-wrap">
+    <a class="brand" href="#">
+      <img src="cosa-logo.png" alt="COSA Logo" class="crest">
+      <span class="brand-text">
+        <span class="wordmark">Crested&nbsp;Old&nbsp;Students&nbsp;Association</span>
+        <span class="wordmark-sub">COSA &middot; Alumni Reunion</span>
+      </span>
+    </a>
+    <nav class="main">
+      <a href="#highlights">Highlights</a>
+      <a href="#ticket">Ticket</a>
+      <a href="#contribute">Contribute</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contribute" class="btn btn-red">Contribute</a>
+  </div>
+</header>
+
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><i></i> Annual Reunion &middot; 2025</span>
+      <h1>Bull Roast, Lunch &amp; <em>Reunion</em> for the OGs and OBs of COSA</h1>
+      <p class="lead">A day of roasting, dining, networking and entertainment with the Crested Old Students Association.</p>
+      <div class="hero-actions">
+        <a href="#ticket" class="btn btn-green">Get Your Ticket &mdash; 50,000/=</a>
+        <a href="#contribute" class="btn btn-outline">Contribute Now</a>
+      </div>
+      <div class="hero-meta">
+        <div class="item"><small>Ticket</small><strong>50,000/=</strong></div>
+        <div class="item"><small>Highlights</small><strong>5 Experiences</strong></div>
+        <div class="item"><small>Who</small><strong>OGs &amp; OBs</strong></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <span class="tag">All Inclusive</span>
+      <div class="price-row"><span class="price">50,000</span><small>/=</small></div>
+      <div class="price-label">per person &middot; full day access</div>
+      <ul>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14713d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Bull roasting &amp; full lunch</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14713d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Live entertainment</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14713d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Social networking</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14713d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Scenic bus cruise</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14713d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Elections &amp; special guest</li>
+      </ul>
+      <a href="#contribute" class="btn btn-green">Contribute / Pay</a>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap">
+    <div class="item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg> Official COSA Reunion</div>
+    <div class="item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> One-Day Event</div>
+    <div class="item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg> OGs &amp; OBs Welcome</div>
+    <div class="item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Mobile Money Accepted</div>
+  </div>
+</div>
+
+<section id="highlights">
+  <div class="container">
+    <div class="sec-head">
+      <div class="kicker">Event Highlights</div>
+      <h2>Five experiences, one ticket</h2>
+      <p>Watch the videos and see what your day at the COSA reunion looks like.</p>
+    </div>
+
+    <div class="slider">
+      <div class="track" id="track">
+        
+        <!-- SLIDE 1: Bull Roasting (VIDEO) -->
+        <div class="slide">
+          <div class="slide-media">
+            <video src="slide1.mp4" muted playsinline controls></video>
+          </div>
+          <div class="slide-text">
+            <h3>Bull Roasting &amp; Eating Together</h3>
+            <p>Whole bull slow-roasted over open fire &mdash; smoky, tender and served fresh as we eat and share together as a community.</p>
+            <span class="chip">Included</span>
+          </div>
+        </div>
+
+        <!-- SLIDE 2: Entertainment (VIDEO) -->
+        <div class="slide">
+          <div class="slide-media">
+            <video src="slide2.mp4" muted playsinline controls></video>
+          </div>
+          <div class="slide-text">
+            <h3>Entertainment</h3>
+            <p>Live band, DJ sets, cultural performances and non-stop music to carry the day into the night.</p>
+            <span class="chip">Live</span>
+          </div>
+        </div>
+
+        <!-- SLIDE 3: Social Networking (IMAGE) -->
+        <div class="slide">
+          <div class="slide-media">
+            <img src="slide3.jpg" alt="Social Networking">
+          </div>
+          <div class="slide-text">
+            <h3>Social Networking</h3>
+            <p>Reconnect with old friends, meet new faces and build lasting connections across the COSA community.</p>
+            <span class="chip">Connect</span>
+          </div>
+        </div>
+
+        <!-- SLIDE 4: Bus Cruise (IMAGE) -->
+        <div class="slide">
+          <div class="slide-media">
+            <img src="slide4.jpg" alt="Bus Cruise">
+          </div>
+          <div class="slide-text">
+            <h3>Bus Cruise</h3>
+            <p>A scenic cruise with music and refreshments on board &mdash; a rolling party with the COSA family.</p>
+            <span class="chip">Cruise</span>
+          </div>
+        </div>
+
+        <!-- SLIDE 5: Elections & Guest (IMAGE) -->
+        <div class="slide">
+          <div class="slide-media">
+            <img src="slide5.jpg" alt="Elections and Special Guest">
+          </div>
+          <div class="slide-text">
+            <h3>Elections &amp; Special Guest</h3>
+            <p>Witness the COSA elections and hear from our honoured special guest of the day.</p>
+            <span class="chip">Ceremony</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="slider-ctrl">
+        <div class="dots" id="dots"></div>
+        <div class="arrows">
+          <button class="arrow" id="prev" aria-label="Previous"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <button class="arrow" id="next" aria-label="Next"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ticket" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="container">
+    <div class="sec-head" style="margin-bottom:40px">
+      <div class="kicker">Ticket, RSVP &amp; Contribution</div>
+      <h2>Secure your place</h2>
+      <p>One ticket covers the full day. RSVP to the Chairman, or send your contribution via mobile money.</p>
+    </div>
+
+    <div class="pay-grid">
+      <div class="card ticket-card">
+        <span class="label">Event Ticket</span>
+        <h3>COSA Reunion Pass</h3>
+        <p class="sub">Full-day access &mdash; all highlights included</p>
+        <div class="big-price"><span class="amt">50,000</span><span class="cur">/=</span></div>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Bull roasting &amp; lunch</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Entertainment &amp; music</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Social networking</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Bus cruise</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Elections &amp; special guest</li>
+        </ul>
+        <a href="#contribute" class="btn btn-green">Pay / Contribute</a>
+      </div>
+
+      <div class="card pay-card" id="contribute">
+        <h3>Contribute via Mobile Money</h3>
+        <p class="sub">Tap a number below to call and send, or copy it into your mobile money app.</p>
+        <div class="numbers" id="numbersPanel">
+          <a class="row" href="tel:0701635579">
+            <span class="num-info">
+              <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+              <span><small>Mobile Money</small><strong>0701 635 579</strong><span class="name">Nsubuga Bob</span></span>
+            </span>
+            <span class="go">Call &rarr;</span>
+          </a>
+          <a class="row" href="tel:0774425695">
+            <span class="num-info">
+              <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+              <span><small>Mobile Money</small><strong>0774 425 695</strong><span class="name">Tumusiime Julius</span></span>
+            </span>
+            <span class="go">Call &rarr;</span>
+          </a>
+        </div>
+
+        <div class="rsvp-box">
+          <h4>RSVP / Inquiries</h4>
+          <p>For confirmation and any event details, contact the Chairman of the Organising Committee:</p>
+          <a href="tel:0775432516" class="rsvp-contact">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Mr. Kazibwe Michael: 0775 432 516
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site" id="contact">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img src="cosa-logo.png" alt="COSA Logo" class="crest">
+        <div>
+          <span class="wordmark" style="font-size:13px;letter-spacing:.05em">Crested Old Students Association</span>
+          <span class="wordmark-sub" style="display:block;margin-top:4px">COSA &middot; Alumni Reunion</span>
+          <p>Bull Roast, Lunch, Social Networking &amp; Entertainment for the OGs and OBs of COSA.</p>
+        </div>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h5>Event</h5>
+          <a href="#highlights">Highlights</a>
+          <a href="#ticket">Ticket &mdash; 50,000/=</a>
+          <a href="#contribute">Contribute</a>
+        </div>
+        <div class="foot-col">
+          <h5>Finance</h5>
+          <a href="tel:0701635579">Nsubuga Bob: 0701 635 579</a>
+          <a href="tel:0774425695">Tumusiime Julius: 0774 425 695</a>
+        </div>
+        <div class="foot-col">
+          <h5>RSVP</h5>
+          <a href="tel:0775432516">Mr. Kazibwe Michael</a>
+          <a href="tel:0775432516">0775 432 516</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2025 COSA &mdash; Crested Old Students Association. All contributions go to the numbers above.</span>
+      <div class="strip"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const track = document.getElementById('track');
+  const slides = track.children;
+  const dotsWrap = document.getElementById('dots');
+  const total = slides.length;
+  let idx = 0;
+  let slideTimeout;
+
+  // Create dots
+  for (let i = 0; i < total; i++) {
+    const d = document.createElement('button');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+    d.addEventListener('click', () => {
+      go(i);
+    });
+    dotsWrap.appendChild(d);
+  }
+  const dotEls = dotsWrap.children;
+
+  function go(i) {
+    // Clear any existing timers
+    clearTimeout(slideTimeout);
+
+    idx = (i + total) % total;
+    track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+    for (let k = 0; k < dotEls.length; k++) dotEls[k].classList.toggle('active', k === idx);
+    
+    // Pause all videos when sliding
+    const videos = track.querySelectorAll('video');
+    videos.forEach(v => { v.pause(); v.currentTime = 0; });
+    
+    // Check if current slide has a video
+    const currentVideo = slides[idx].querySelector('video');
+    if(currentVideo) {
+        // Play the video
+        currentVideo.play().catch(e => console.log("Video play blocked:", e));
+        
+        // When video ends, go to next slide automatically
+        currentVideo.onended = function() {
+            go(idx + 1);
+        };
+    } else {
+        // If no video (image slide), set timer for 6 seconds
+        slideTimeout = setTimeout(() => {
+            go(idx + 1);
+        }, 6000);
+    }
+  }
+
+  // Manual controls
+  document.getElementById('prev').addEventListener('click', () => go(idx - 1));
+  document.getElementById('next').addEventListener('click', () => go(idx + 1));
+
+  // Touch swipe
+  let sx = 0;
+  track.addEventListener('touchstart', e => { sx = e.changedTouches[0].screenX; }, {passive:true});
+  track.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].screenX - sx;
+    if (dx < -40) go(idx + 1);
+    if (dx > 40) go(idx - 1);
+  }, {passive:true});
+
+  // Initialize first slide
+  go(0);
+</script>
+</body>
+</html>
