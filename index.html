@@ -373,7 +373,7 @@
         <!-- SLIDE 1: Bull Roasting (VIDEO) -->
         <div class="slide">
           <div class="slide-media">
-            <video src="https://0vmwdcu7kxmkw0ta.public.blob.vercel-storage.com/slide1.mp4" controls playsinline preload="metadata"></video>
+            <video src="https://0vmwdcu7kxmkw0ta.public.blob.vercel-storage.com/slide1.mp4" controls playsinline preload="auto"></video>
           </div>
           <div class="slide-text">
             <h3>Bull Roasting &amp; Eating Together</h3>
@@ -385,7 +385,7 @@
         <!-- SLIDE 2: Entertainment (VIDEO) -->
         <div class="slide">
           <div class="slide-media">
-            <video src="https://0vmwdcu7kxmkw0ta.public.blob.vercel-storage.com/slide2.mp4" controls playsinline preload="metadata"></video>
+            <video src="https://0vmwdcu7kxmkw0ta.public.blob.vercel-storage.com/slide2.mp4" controls playsinline preload="auto"></video>
           </div>
           <div class="slide-text">
             <h3>Entertainment</h3>
@@ -606,16 +606,23 @@
     track.style.transform = 'translateX(-' + (idx * 100) + '%)';
     for (let k = 0; k < dotEls.length; k++) dotEls[k].classList.toggle('active', k === idx);
     
+    // Pause ALL videos smoothly without resetting the time
     const videos = track.querySelectorAll('video');
-    videos.forEach(v => { v.pause(); v.currentTime = 0; });
+    videos.forEach(v => { 
+        if(!v.paused) v.pause(); 
+    });
     
     const currentVideo = slides[idx].querySelector('video');
     if(currentVideo) {
+        // Let the browser stream it natively without forcing currentTime = 0
         currentVideo.play().catch(e => console.log("Video play blocked:", e));
+        
+        // When video ends, go to next slide automatically
         currentVideo.onended = function() {
             go(idx + 1);
         };
     } else {
+        // Image slide: 6 seconds
         slideTimeout = setTimeout(() => {
             go(idx + 1);
         }, 6000);
