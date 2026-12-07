@@ -271,7 +271,6 @@
         <!-- SLIDE 1: Bull Roasting (VIDEO) -->
         <div class="slide">
           <div class="slide-media">
-            <!-- Added muted and poster to fix mobile playback -->
             <video src="https://0vmwdcu7kxmkw0ta.public.blob.vercel-storage.com/slide1.mp4" poster="slide3.jpg" muted playsinline controls preload="auto"></video>
           </div>
           <div class="slide-text">
@@ -284,7 +283,6 @@
         <!-- SLIDE 2: Entertainment (VIDEO) -->
         <div class="slide">
           <div class="slide-media">
-            <!-- Added muted and poster to fix mobile playback -->
             <video src="https://0vmwdcu7kxmkw0ta.public.blob.vercel-storage.com/slide2.mp4" poster="slide4.jpg" muted playsinline controls preload="auto"></video>
           </div>
           <div class="slide-text">
@@ -470,14 +468,18 @@
     
     const currentVideo = slides[idx].querySelector('video');
     if(currentVideo) {
+        // Try to play video, but ALSO set a 10-second fallback timer to move to next slide
+        // in case the video is slow to load or fails on mobile.
         currentVideo.play().catch(e => console.log("Video play blocked:", e));
-        currentVideo.onended = function() {
+        
+        slideTimeout = setTimeout(() => {
             go(idx + 1);
-        };
+        }, 10000); // 10 seconds max for video slide
+        
     } else {
         slideTimeout = setTimeout(() => {
             go(idx + 1);
-        }, 6000);
+        }, 6000); // 6 seconds for image slide
     }
   }
 
