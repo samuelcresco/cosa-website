@@ -271,7 +271,7 @@
         <!-- SLIDE 1: Bull Roasting (VIDEO) -->
         <div class="slide">
           <div class="slide-media">
-            <video src="https://0vmwdcu7kxmkw0ta.public.blob.vercel-storage.com/slide1.mp4" poster="slide3.jpg" muted playsinline controls preload="auto"></video>
+            <video src="https://0vmwdcu7kxmkw0ta.public.blob.vercel-storage.com/slide1.mp4" poster="slide3.jpg" muted playsinline webkit-playsinline controls preload="metadata"></video>
           </div>
           <div class="slide-text">
             <h3>Bull Roasting &amp; Eating Together</h3>
@@ -283,7 +283,7 @@
         <!-- SLIDE 2: Entertainment (VIDEO) -->
         <div class="slide">
           <div class="slide-media">
-            <video src="https://0vmwdcu7kxmkw0ta.public.blob.vercel-storage.com/slide2.mp4" poster="slide4.jpg" muted playsinline controls preload="auto"></video>
+            <video src="https://0vmwdcu7kxmkw0ta.public.blob.vercel-storage.com/slide2.mp4" poster="slide4.jpg" muted playsinline webkit-playsinline controls preload="metadata"></video>
           </div>
           <div class="slide-text">
             <h3>Entertainment</h3>
@@ -468,18 +468,16 @@
     
     const currentVideo = slides[idx].querySelector('video');
     if(currentVideo) {
-        // Try to play video, but ALSO set a 10-second fallback timer to move to next slide
-        // in case the video is slow to load or fails on mobile.
         currentVideo.play().catch(e => console.log("Video play blocked:", e));
         
         slideTimeout = setTimeout(() => {
             go(idx + 1);
-        }, 10000); // 10 seconds max for video slide
+        }, 10000); 
         
     } else {
         slideTimeout = setTimeout(() => {
             go(idx + 1);
-        }, 6000); // 6 seconds for image slide
+        }, 6000);
     }
   }
 
